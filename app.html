@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corpus App</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>Corpus Collections Client</h1>
+        <nav class="nav">
+            <button id="logoutBtn" class="nav-btn">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Dashboard -->
+        <div id="dashboardSection" class="section">
+            <h2>Dashboard</h2>
+            
+            <!-- Navigation Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="profile">Profile</button>
+                <button class="tab-btn" data-tab="records">Records</button>
+                <button class="tab-btn" data-tab="categories">Categories</button>
+            </div>
+
+            <!-- Profile Tab -->
+            <div id="profileTab" class="tab-content active">
+                <h3>User Profile</h3>
+                <div id="profileInfo" class="info-card">
+                    <p>Loading profile...</p>
+                </div>
+                <button id="editProfileBtn" class="btn btn-secondary">Edit Profile</button>
+            </div>
+
+            <!-- Records Tab -->
+            <div id="recordsTab" class="tab-content">
+                <h3>Records</h3>
+                <button id="createRecordBtn" class="btn btn-primary">Create Record</button>
+                <div id="recordsList" class="list">
+                    <p>Loading records...</p>
+                </div>
+            </div>
+
+            <!-- Categories Tab -->
+            <div id="categoriesTab" class="tab-content">
+                <h3>Categories</h3>
+                <div id="categoriesList" class="list">
+                    <p>Loading categories...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Record Form -->
+        <div id="createRecordSection" class="section hidden">
+            <h2>Create New Record</h2>
+            <form id="createRecordForm" class="form">
+                <div class="form-group">
+                    <label for="recordTitle">Title:</label>
+                    <input type="text" id="recordTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="recordDescription">Description:</label>
+                    <textarea id="recordDescription" name="description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="recordMediaType">Media Type:</label>
+                    <select id="recordMediaType" name="media_type" required>
+                        <option value="text">Text</option>
+                        <option value="audio">Audio</option>
+                        <option value="video">Video</option>
+                        <option value="image">Image</option>
+                        <option value="document">Document</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="recordLanguage">Language:</label>
+                    <select id="recordLanguage" name="language" required>
+                        <option value="hindi">Hindi</option>
+                        <option value="bengali">Bengali</option>
+                        <option value="tamil">Tamil</option>
+                        <option value="telugu">Telugu</option>
+                        <option value="marathi">Marathi</option>
+                        <option value="gujarati">Gujarati</option>
+                        <option value="kannada">Kannada</option>
+                        <option value="malayalam">Malayalam</option>
+                        <option value="punjabi">Punjabi</option>
+                        <option value="odia">Odia</option>
+                        <option value="assamese">Assamese</option>
+                        <option value="bodo">Bodo</option>
+                        <option value="dogri">Dogri</option>
+                        <option value="kashmiri">Kashmiri</option>
+                        <option value="konkani">Konkani</option>
+                        <option value="maithili">Maithili</option>
+                        <option value="meitei">Meitei</option>
+                        <option value="nepali">Nepali</option>
+                        <option value="sanskrit">Sanskrit</option>
+                        <option value="santali">Santali</option>
+                        <option value="sindhi">Sindhi</option>
+                        <option value="urdu">Urdu</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="recordReleaseRights">Release Rights:</label>
+                    <select id="recordReleaseRights" name="release_rights" required>
+                        <option value="creator">Creator</option>
+                        <option value="family_or_friend">Family or Friend</option>
+                        <option value="NA">Not Applicable</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="recordCategory">Category:</label>
+                    <select id="recordCategory" name="category_id" required>
+                        <option value="">Loading categories...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="recordFile">File (optional):</label>
+                    <input type="file" id="recordFile" name="file" accept="*/*">
+                </div>
+                <div id="uploadProgress" class="form-group hidden">
+                    <label>Upload progress:</label>
+                    <progress id="uploadProgressBar" value="0" max="100"></progress>
+                    <div id="uploadProgressText">0%</div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Create Record</button>
+                    <button type="button" id="cancelCreateBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/api.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/ui.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
